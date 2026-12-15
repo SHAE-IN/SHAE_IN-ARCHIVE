@@ -76,7 +76,7 @@ function eliteRoom(i){const e=elite[i];main.innerHTML=card(e[1].toUpperCase()+' 
 function championRoom(){if(!victories.every(Boolean))return;main.innerHTML=card('CHAMPION · SHAE_IN',`<button onclick="league()">← BLUE ROSE HALL</button>${scene(5,'챔피언 배틀룸')}<p>루미나산의 설경과 파란 장미, 크리스털 샹들리에가 어우러진 챔피언의 배틀룸.</p><button onclick="go('BATTLE')">VS. SHAE_IN →</button>`);scrollPage()}
 const beforeLeagueGo=go;go=function(p){beforeLeagueGo(p);if(p==='LEAGUE')league()};const beforeLeagueDetail=regionDetail;regionDetail=function(x){if(x==='POKÉMON LEAGUE')go('LEAGUE');else beforeLeagueDetail(x)};
 const music=document.getElementById('music');const trackNames=["Shae-in's Theme","Champion Shae-in","VS Shae-in I","VS Shae-in II"];let trackIndex=0,repeatSetting=2,shuffleSetting=false,autoPending=true;
-function loadTrack(){music.src=encodeURI(trackNames[trackIndex]+'.mp3');document.getElementById('trackTitle').textContent=trackNames[trackIndex];}
+function loadTrack(){music.src=['01-theme.mp3','02-champion.mp3','03-vs-i.mp3','04-vs-ii.mp3'][trackIndex];document.getElementById('trackTitle').textContent=trackNames[trackIndex];}
 function startMusic(){return music.play().then(()=>{autoPending=false;document.getElementById('musicStatus').textContent='';}).catch(()=>{document.getElementById('musicStatus').textContent='클릭하여 음악 재생';});}
 function toggleMusic(){autoPending=false;if(music.paused)startMusic();else music.pause()}
 function changeTrack(d){trackIndex=shuffleSetting?(trackIndex+1+Math.floor(Math.random()*(trackNames.length-1)))%trackNames.length:(trackIndex+d+trackNames.length)%trackNames.length;loadTrack();startMusic()}
